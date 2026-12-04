@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#101010" name="theme-color"/>
+  <meta content="Morro do Osso: uma experiência independente de terror narrativo ambientada em Porto Alegre. Página de lançamento em desenvolvimento." name="description"/>
+  <title>
+   Morro do Osso
+  </title>
+  <style>
+   :root {
+  color-scheme: light;
+  --bg: #f6f6f4;
+  --paper: #fff;
+  --ink: #151515;
+  --muted: #626262;
+  --line: #dededb;
+  --mono: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --sans: Arial,Helvetica,sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.65 var(--sans);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+button,a {
+  -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible,button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.wrap {
+  max-width: 1140px;
+  margin: auto;
+  padding: 0 28px;
+}
+.mono {
+  font-family: var(--mono);
+}
+.muted {
+  color: var(--muted);
+}
+.tiny {
+  font: 11px/1.5 var(--mono);
+  letter-spacing: .045em;
+}
+.top {
+  border-bottom: 1px solid #313131;
+  background: #111;
+  color: #fff;
+}
+.top .wrap {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 13px var(--mono);
+}
+.mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #aaa;
+}
+.topright {
+  font: 11px var(--mono);
+  color: #b8b8b8;
+}
+.repo {
+  padding: 28px 0 0;
+}
+.repo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.repo-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: 600 19px var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.slash {
+  color: #a0a0a0;
+}
+.pill {
+  display: inline-block;
+  border: 1px solid #bdbdb9;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font: 10px/1.45 var(--mono);
+  letter-spacing: .03em;
+  color: #5d5d5d;
+  white-space: nowrap;
+}
+.nav {
+  display: flex;
+  gap: 27px;
+  border-bottom: 1px solid var(--line);
+  margin: 18px 0 24px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.nav a {
+  font: 13px var(--mono);
+  padding: 12px 0 15px;
+  white-space: nowrap;
+  color: #666;
+  border-bottom: 2px solid transparent;
+}
+.nav a[aria-current="location"] {
+  color: #111;
+  border-color: #111;
+  font-weight: bold;
+}
+.nav a:hover {
+  color: #111;
+  text-decoration: none;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 270px;
+  gap: 26px;
+  align-items: start;
+}
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.panel-header {
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: #fafaf9;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: 12px var(--mono);
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #111;
+  color: #f7f7f7;
+  padding: 42px 30px 30px;
+  min-height: 348px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: .65;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#101010 0%,rgba(16,16,16,.92) 25%,rgba(16,16,16,.2) 100%);
+  z-index: -1;
+}
+.hero-kicker {
+  font: 11px var(--mono);
+  letter-spacing: .18em;
+  color: #bdbdbd;
+}
+.hero h1 {
+  font-size: clamp(49px,7.3vw,88px);
+  line-height: .87;
+  letter-spacing: -.085em;
+  margin: 28px 0 15px;
+  max-width: 670px;
+  font-weight: 900;
+}
+.hero-bottom {
+  border-top: 1px solid #575757;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-end;
+  margin-top: 34px;
+  padding-top: 17px;
+}
+.hero-bottom p {
+  margin: 0;
+  font: 12px/1.5 var(--mono);
+  color: #cecece;
+}
+.hero-bottom strong {
+  font: 600 15px var(--mono);
+  white-space: nowrap;
+}
+.readme {
+  padding: 0 28px 28px;
+}
+.section {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.section:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.section-label {
+  font: 11px var(--mono);
+  letter-spacing: .09em;
+  color: #777;
+  margin-bottom: 7px;
+}
+h2 {
+  font-size: 25px;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+  margin: 0 0 13px;
+}
+p {
+  margin: 0 0 12px;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+.intro {
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 620px;
+}
+.quote {
+  border-left: 3px solid #171717;
+  padding: 3px 0 3px 15px;
+  margin: 18px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+.feature {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.feature b {
+  display: block;
+  font-size: 14px;
+}
+.feature span {
+  font-size: 13px;
+  color: #636363;
+}
+.feature .index {
+  font: 10px var(--mono);
+  color: #777;
+  display: block;
+  margin-bottom: 4px;
+}
+.release {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 19px;
+  background: #fafaf9;
+}
+.release-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.release h3 {
+  font-size: 20px;
+  margin: 0;
+  line-height: 1.25;
+}
+.release p {
+  font-size: 13px;
+  color: #555;
+  margin: 12px 0 15px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #151515;
+  color: white;
+  border: 1px solid #151515;
+  border-radius: 3px;
+  padding: 10px 14px;
+  font: 600 12px var(--mono);
+  cursor: pointer;
+}
+.btn:hover {
+  background: #333;
+  text-decoration: none;
+}
+.disabled {
+  background: #ededeb;
+  border-color: #ddd;
+  color: #666;
+  cursor: not-allowed;
+}
+.disabled:hover {
+  background: #ededeb;
+}
+.aside {
+  display: grid;
+  gap: 18px;
+}
+.side {
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+.side:first-child {
+  padding-top: 3px;
+}
+.side h2 {
+  font-size: 15px;
+  letter-spacing: normal;
+  margin: 0 0 10px;
+}
+.side p {
+  font-size: 13px;
+  color: #555;
+}
+.date {
+  font: 700 32px/1.05 var(--mono);
+  letter-spacing: -.09em;
+  margin: 15px 0 6px;
+}
+.date-sub {
+  font: 12px var(--mono);
+  color: #666;
+}
+.count {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border: 1px solid var(--line);
+  margin-top: 17px;
+  background: white;
+}
+.count>div {
+  text-align: center;
+  padding: 10px 3px;
+  border-right: 1px solid var(--line);
+}
+.count>div:last-child {
+  border: 0;
+}
+.count strong {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font: 600 22px var(--mono);
+}
+.count small {
+  font: 10px var(--mono);
+  color: #666;
+}
+.meta {
+  margin: 0;
+  display: grid;
+  gap: 9px;
+}
+.meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+.meta dt {
+  color: #666;
+}
+.meta dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.note {
+  font-size: 11px !important;
+  color: #666 !important;
+  margin-top: 11px !important;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 12px var(--mono);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #111;
+  border-radius: 50%;
+  background: #111;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 13px;
+}
+.tags span {
+  font: 11px var(--mono);
+  border: 1px solid var(--line);
+  padding: 5px 8px;
+  background: white;
+}
+.footer {
+  border-top: 1px solid var(--line);
+  margin-top: 35px;
+  padding: 23px 0 28px;
+  font: 11px/1.7 var(--mono);
+  color: #666;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.notice {
+  font-size: 12px;
+  color: #666;
+}
+.footer a {
+  text-decoration: underline;
+}
+svg.icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+@media (max-width:800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .aside {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+  }
+  .side:first-child {
+    padding-top: 19px;
+  }
+  .hero h1 {
+    font-size: clamp(49px,12vw,84px);
+  }
+}
+@media (max-width:500px) {
+  .wrap {
+    padding: 0 16px;
+  }
+  .top .wrap {
+    height: 53px;
+  }
+  .topright {
+    display: none;
+  }
+  .repo {
+    padding-top: 20px;
+  }
+  .nav {
+    gap: 21px;
+    margin: 10px 0 16px;
+  }
+  .hero {
+    padding: 32px 20px 23px;
+    min-height: 300px;
+  }
+  .hero h1 {
+    font-size: clamp(34px,13vw,70px);
+  }
+  .hero-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .readme {
+    padding: 0 19px 20px;
+  }
+  .features,.aside {
+    grid-template-columns: 1fr;
+  }
+  .repo-name {
+    font-size: 16px;
+  }
+  .section {
+    padding: 23px 0;
+  }
+  .intro {
+    font-size: 15px;
+  }
+  .date {
+    font-size: 35px;
+  }
+  .footer {
+    margin-top: 20px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* Accessibility and resilient layout */
+[hidden] {
+  display: none !important;
+}
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  background: #fff;
+  color: #111;
+  padding: 12px 16px;
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+main:focus {
+  outline: none;
+}
+.nav a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.hero h1 {
+  overflow-wrap: normal;
+}
+.btn:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  white-space: normal;
+  text-align: left;
+}
+.hero-art {
+  pointer-events: none;
+}
+@media (max-width:360px) {
+  .wrap {
+    padding: 0 12px;
+  }
+  .hero {
+    padding-inline: 15px;
+  }
+  .readme {
+    padding-inline: 15px;
+  }
+  .brand {
+    font-size: 12px;
+  }
+  .repo-name {
+    gap: 6px;
+  }
+  .release {
+    padding: 13px;
+  }
+  .panel-header {
+    padding-inline: 12px;
+  }
+}
+@media print {
+  .top,.nav,.skip-link,.btn,.count,.hero-art,.footer a {
+    display: none !important;
+  }
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+  .layout {
+    display: block;
+  }
+  .panel {
+    border: 0;
+  }
+  .hero {
+    min-height: 0;
+    padding: 20px;
+    background: #fff;
+    color: #111;
+  }
+  .hero:after {
+    display: none;
+  }
+  .hero-kicker,.hero-bottom p {
+    color: #333;
+  }
+  .hero h1 {
+    font-size: 45px;
+  }
+  .section,.side {
+    break-inside: avoid;
+  }
+  .aside {
+    display: block;
+  }
+  .footer {
+    margin-top: 12px;
+  }
+}
+  </style>
+  <meta content="Morro do Osso" property="og:title"/>
+  <meta content="Uma experiência independente de terror narrativo ambientada em Porto Alegre." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="pt_BR" property="og:locale"/>
+ </head>
+ <body>
+  <a class="skip-link" href="#conteudo">
+   Pular para o conteúdo
+  </a>
+  <header class="top" id="top">
+   <div class="wrap">
+    <a class="brand" href="#top">
+     <span aria-hidden="true" class="mark">
+      <svg aria-hidden="true" fill="none" focusable="false" height="22" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" width="22">
+       <path d="M2 19 10 5l5 8 2-4 5 10H2Z">
+       </path>
+       <path d="m7 10 3 3 2-4">
+       </path>
+      </svg>
+     </span>
+     MORRO DO OSSO
+    </a>
+    <span class="topright">
+     PROJETO INDEPENDENTE / BRASIL
+    </span>
+   </div>
+  </header>
+  <main class="wrap repo" id="conteudo" tabindex="-1">
+   <div class="repo-head">
+    <div class="repo-name">
+     <svg aria-hidden="true" class="icon" focusable="false" viewBox="0 0 24 24">
+      <path d="M5 3h13v16H5a2 2 0 0 1 0-4h13M5 3a2 2 0 0 0-2 2v12M8 7h6">
+      </path>
+     </svg>
+     <span>
+      projetos
+     </span>
+     <span class="slash">
+      /
+     </span>
+     <span>
+      morro-do-osso
+     </span>
+    </div>
+    <span class="pill">
+     PRÉ-LANÇAMENTO
+    </span>
+   </div>
+   <nav aria-label="Seções da página" class="nav">
+    <a aria-current="location" class="active" href="#sobre">
+     Visão geral
+    </a>
+    <a href="#experiencia">
+     Experiência
+    </a>
+    <a href="#lancamento">
+     Lançamento
+    </a>
+    <a href="#avisos">
+     Informações
+    </a>
+   </nav>
+   <div class="layout">
+    <article class="panel">
+     <div class="panel-header">
+      <div class="file">
+       <svg aria-hidden="true" class="icon" focusable="false" viewBox="0 0 24 24">
+        <path d="M4 3h12l4 4v14H4zM16 3v5h4M8 12h8M8 16h6">
+        </path>
+       </svg>
+       README.md
+      </div>
+      <span class="muted tiny">
+       EDIÇÃO EM DESENVOLVIMENTO
+      </span>
+     </div>
+     <div class="hero">
+      <svg aria-hidden="true" class="hero-art" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 760 400">
+       <defs>
+        <pattern height="32" id="grid" patternUnits="userSpaceOnUse" width="32">
+         <path d="M32 0H0v32" fill="none" stroke="#464646" stroke-width=".5">
+         </path>
+        </pattern>
+        <pattern height="9" id="grain" patternUnits="userSpaceOnUse" width="9">
+         <circle cx="1" cy="2" fill="#aaa" r=".45">
+         </circle>
+         <circle cx="7" cy="6" fill="#777" r=".35">
+         </circle>
+        </pattern>
+       </defs>
+       <rect fill="url(#grid)" height="400" width="760">
+       </rect>
+       <g fill="none" opacity=".85" stroke="#8c8c8c" stroke-width=".8">
+        <path d="M581.9 155.0L584.6 156.9L585.4 158.9L584.4 160.8L582.1 162.5L579.1 163.9L575.8 165.1L572.6 166.2L569.8 167.3L567.2 168.3L564.7 169.4L562.0 170.4L559.0 171.1L555.6 171.4L551.9 171.0L548.2 170.0L544.9 168.5L542.1 166.7L540.0 164.9L538.5 163.5L537.2 162.8L535.7 162.9L533.3 164.0L529.8 165.7L524.9 167.8L518.8 169.9L511.9 171.4L505.0 172.1L499.0 171.9L494.7 170.6L492.6 168.4L492.9 165.8L495.3 163.0L499.5 160.3L504.5 158.1L509.4 156.3L513.6 155.0L516.6 154.0L518.2 153.1L518.5 152.2L518.0 151.1L517.3 149.8L516.7 148.4L516.8 147.0L517.6 145.8L519.0 144.7L520.9 143.8L522.9 143.0L524.9 142.2L526.7 141.1L528.6 139.6L530.6 137.7L533.0 135.6L536.1 133.4L540.0 131.4L544.4 130.2L549.1 129.8L553.3 130.6L556.7 132.6L558.6 135.4L559.0 138.9L557.9 142.5L555.7 145.8L553.3 148.5L551.3 150.4L550.6 151.4L551.6 151.7L554.7 151.6L559.4 151.5L565.3 151.7L571.6 152.3L577.4 153.4L581.9 155.0Z">
+        </path>
+        <path d="M601.8 155.0L604.4 157.8L604.8 160.6L603.3 163.3L600.2 165.7L596.2 167.9L591.8 169.7L587.5 171.3L583.5 172.9L579.6 174.4L575.9 176.0L571.9 177.3L567.6 178.4L562.9 179.0L557.8 179.0L552.8 178.4L548.0 177.2L543.7 175.6L540.0 174.0L536.8 172.8L533.8 172.1L530.6 172.2L526.5 173.1L521.4 174.6L514.9 176.3L507.3 177.9L499.2 178.9L491.2 178.9L484.3 177.9L479.2 175.9L476.5 173.0L476.4 169.5L478.6 166.0L482.5 162.6L487.4 159.6L492.3 157.0L496.4 155.0L499.4 153.3L501.0 151.6L501.5 149.9L501.2 148.1L500.7 146.0L500.6 143.8L501.2 141.7L502.7 139.7L505.1 137.9L508.1 136.4L511.4 135.0L514.9 133.7L518.3 132.2L521.8 130.5L525.5 128.5L529.7 126.3L534.5 124.1L540.0 122.4L546.0 121.3L552.1 121.2L557.9 122.3L562.6 124.6L565.9 127.8L567.6 131.6L567.8 135.5L566.9 139.3L565.8 142.4L565.0 144.7L565.6 146.2L567.8 147.1L571.9 147.7L577.6 148.3L584.3 149.2L591.2 150.6L597.3 152.5L601.8 155.0Z">
+        </path>
+        <path d="M621.8 155.0L624.2 158.6L624.2 162.3L622.0 165.8L618.2 168.9L613.2 171.7L607.8 174.2L602.3 176.4L597.0 178.5L592.0 180.5L587.0 182.5L581.8 184.3L576.2 185.7L570.2 186.7L563.8 187.1L557.4 186.8L551.1 185.9L545.3 184.6L540.0 183.3L535.2 182.1L530.5 181.5L525.5 181.6L519.7 182.3L512.9 183.5L504.9 184.8L495.9 185.9L486.5 186.2L477.5 185.7L469.7 183.9L463.9 181.1L460.6 177.5L460.0 173.3L461.9 168.9L465.6 164.8L470.3 161.0L475.1 157.8L479.2 155.0L482.2 152.5L483.8 150.1L484.3 147.7L484.2 145.0L484.0 142.2L484.3 139.2L485.5 136.3L487.8 133.5L491.2 131.1L495.3 128.9L500.0 127.0L504.9 125.2L509.9 123.4L515.1 121.4L520.5 119.3L526.4 117.1L532.9 115.0L540.0 113.3L547.6 112.5L555.2 112.7L562.4 114.0L568.5 116.6L573.2 120.1L576.2 124.3L577.7 128.6L578.2 132.7L578.3 136.2L578.9 139.0L580.7 141.0L584.1 142.5L589.3 143.7L595.9 145.0L603.4 146.7L610.8 148.9L617.2 151.7L621.8 155.0Z">
+        </path>
+        <path d="M641.8 155.0L644.0 159.5L643.5 163.9L640.7 168.2L636.0 172.1L630.1 175.6L623.6 178.7L617.0 181.4L610.6 184.0L604.3 186.5L598.1 188.9L591.6 191.2L584.8 193.1L577.5 194.5L569.9 195.2L562.0 195.3L554.3 194.7L546.9 193.7L540.0 192.5L533.5 191.5L527.1 191.0L520.4 191.0L512.9 191.5L504.5 192.4L494.9 193.3L484.6 193.8L473.9 193.6L463.8 192.3L455.1 189.9L448.6 186.4L444.8 182.0L443.8 177.0L445.3 171.9L448.8 167.0L453.3 162.5L458.0 158.5L462.0 155.0L464.8 151.8L466.4 148.6L467.0 145.4L467.0 142.0L467.1 138.3L467.9 134.6L469.7 130.9L472.8 127.4L477.2 124.2L482.5 121.4L488.5 118.9L494.9 116.7L501.5 114.6L508.4 112.4L515.5 110.1L523.1 107.9L531.2 105.9L540.0 104.4L549.1 103.7L558.3 104.1L566.9 105.8L574.4 108.6L580.5 112.5L584.8 116.9L587.7 121.6L589.5 126.1L591.0 130.0L592.9 133.2L595.9 135.8L600.5 137.9L606.7 139.7L614.3 141.7L622.5 144.2L630.4 147.2L637.1 150.8L641.8 155.0Z">
+        </path>
+        <path d="M661.7 155.0L663.6 160.3L662.7 165.6L659.2 170.7L653.7 175.3L646.8 179.4L639.3 183.1L631.6 186.4L624.0 189.6L616.6 192.5L609.1 195.4L601.5 198.1L593.5 200.4L584.9 202.2L575.9 203.4L566.7 203.8L557.5 203.6L548.5 202.8L540.0 201.9L531.8 201.0L523.7 200.5L515.2 200.4L506.1 200.7L496.0 201.2L485.0 201.7L473.2 201.8L461.4 200.9L450.3 199.0L440.7 195.9L433.5 191.6L429.1 186.4L427.7 180.7L428.9 174.8L432.1 169.2L436.4 164.0L440.8 159.3L444.7 155.0L447.5 151.0L449.0 147.1L449.6 143.1L449.8 138.9L450.2 134.5L451.4 129.9L453.8 125.4L457.7 121.2L463.1 117.3L469.7 113.9L477.1 110.9L485.0 108.3L493.2 105.8L501.7 103.4L510.5 101.0L519.8 98.8L529.6 96.9L540.0 95.5L550.7 95.0L561.3 95.7L571.4 97.6L580.3 100.7L587.7 104.8L593.5 109.6L597.7 114.6L600.9 119.4L603.7 123.8L606.9 127.5L611.2 130.5L617.0 133.2L624.3 135.7L632.8 138.4L641.7 141.6L650.1 145.5L657.0 150.0L661.7 155.0Z">
+        </path>
+        <path d="M681.5 155.0L683.2 161.1L681.8 167.3L677.6 173.1L671.3 178.4L663.4 183.2L654.9 187.5L646.1 191.4L637.3 195.1L628.8 198.5L620.2 201.9L611.4 205.0L602.1 207.8L592.3 210.0L582.0 211.6L571.4 212.4L560.7 212.5L550.2 212.1L540.0 211.3L530.1 210.6L520.2 210.0L510.1 209.8L499.3 209.9L487.6 210.1L475.0 210.2L462.0 209.6L448.9 208.2L436.8 205.6L426.4 201.7L418.5 196.7L413.5 190.8L411.6 184.4L412.5 177.8L415.4 171.4L419.4 165.4L423.7 160.0L427.3 155.0L430.0 150.3L431.5 145.6L432.1 140.8L432.4 135.8L433.1 130.6L434.7 125.2L437.8 119.9L442.6 114.9L449.0 110.4L456.8 106.4L465.6 102.9L475.0 99.8L484.9 97.1L495.1 94.5L505.6 92.0L516.5 89.8L528.0 87.9L540.0 86.7L552.2 86.4L564.4 87.3L575.8 89.4L586.2 92.8L595.0 97.2L602.1 102.2L607.8 107.5L612.3 112.7L616.5 117.5L621.1 121.6L626.7 125.2L633.7 128.5L642.0 131.7L651.3 135.1L660.9 139.1L669.8 143.8L676.9 149.1L681.5 155.0Z">
+        </path>
+        <path d="M701.3 155.0L702.7 162.0L700.8 168.9L695.9 175.5L688.7 181.5L679.9 187.0L670.3 191.9L660.5 196.4L650.7 200.5L641.0 204.5L631.3 208.3L621.3 211.9L610.8 215.2L599.8 217.9L588.1 219.9L576.1 221.1L563.9 221.5L551.8 221.3L540.0 220.8L528.4 220.1L516.8 219.6L504.9 219.2L492.4 219.1L479.2 219.0L465.1 218.6L450.7 217.5L436.6 215.4L423.4 212.2L412.2 207.6L403.5 201.8L398.0 195.2L395.7 188.0L396.2 180.7L398.7 173.6L402.5 166.9L406.5 160.7L409.9 155.0L412.4 149.5L413.8 144.1L414.4 138.5L414.9 132.7L415.8 126.6L418.0 120.5L421.8 114.4L427.4 108.7L434.9 103.5L444.0 98.9L454.2 94.9L465.1 91.4L476.6 88.4L488.5 85.6L500.7 83.0L513.3 80.8L526.4 79.0L540.0 77.9L553.8 77.8L567.4 78.9L580.3 81.2L592.1 84.8L602.3 89.5L610.8 94.8L617.9 100.5L623.9 106.0L629.5 111.1L635.4 115.8L642.2 119.9L650.4 123.7L659.8 127.6L670.0 131.8L680.2 136.6L689.4 142.1L696.8 148.3L701.3 155.0Z">
+        </path>
+        <path d="M721.0 155.0L722.1 162.8L719.6 170.5L714.1 177.9L706.0 184.6L696.3 190.7L685.7 196.3L674.8 201.3L663.9 206.0L653.1 210.5L642.3 214.8L631.2 218.9L619.6 222.6L607.3 225.7L594.3 228.2L580.9 229.8L567.2 230.6L553.5 230.7L540.0 230.3L526.7 229.8L513.3 229.2L499.7 228.7L485.6 228.3L470.7 227.8L455.3 226.9L439.6 225.3L424.3 222.6L410.1 218.7L398.0 213.4L388.7 206.9L382.7 199.5L379.8 191.6L379.9 183.6L382.1 175.7L385.5 168.4L389.2 161.5L392.4 155.0L394.7 148.8L396.0 142.6L396.7 136.2L397.2 129.5L398.5 122.7L401.1 115.7L405.6 108.9L412.2 102.4L420.8 96.5L431.1 91.4L442.8 86.9L455.3 83.1L468.4 79.7L481.9 76.8L495.8 74.1L510.1 71.9L524.9 70.2L540.0 69.2L555.3 69.2L570.4 70.5L584.8 73.1L598.0 76.9L609.6 81.8L619.6 87.4L628.1 93.3L635.5 99.2L642.5 104.8L649.8 109.8L657.9 114.5L667.2 119.0L677.6 123.5L688.7 128.5L699.5 134.0L709.1 140.4L716.6 147.4L721.0 155.0Z">
+        </path>
+        <path d="M740.7 155.0L741.3 163.6L738.3 172.1L732.1 180.2L723.2 187.7L712.6 194.5L701.0 200.6L689.1 206.2L677.1 211.4L665.3 216.4L653.4 221.3L641.2 225.9L628.4 230.1L614.8 233.7L600.5 236.6L585.7 238.6L570.5 239.7L555.2 240.1L540.0 239.9L524.9 239.4L509.9 238.8L494.5 238.2L478.8 237.5L462.4 236.6L445.5 235.3L428.5 233.1L412.0 229.8L396.9 225.1L384.0 219.2L374.0 212.0L367.4 203.9L364.0 195.2L363.7 186.5L365.5 177.9L368.5 169.8L371.9 162.2L374.9 155.0L376.9 148.0L378.1 141.0L378.7 133.8L379.5 126.4L381.1 118.7L384.2 110.9L389.4 103.3L396.9 96.1L406.7 89.6L418.3 83.9L431.4 78.9L445.5 74.7L460.2 71.1L475.4 68.0L491.0 65.3L506.9 63.1L523.3 61.4L540.0 60.6L556.8 60.7L573.4 62.2L589.2 64.9L603.9 69.0L617.0 74.1L628.4 79.9L638.3 86.2L647.2 92.4L655.6 98.3L664.3 103.9L673.7 109.1L684.2 114.2L695.6 119.4L707.4 125.1L718.8 131.5L728.8 138.7L736.3 146.6L740.7 155.0Z">
+        </path>
+        <path d="M760.2 155.0L760.5 164.5L756.9 173.8L750.0 182.6L740.3 190.7L728.7 198.2L716.2 204.9L703.3 211.1L690.3 216.9L677.5 222.4L664.5 227.8L651.2 232.9L637.2 237.6L622.4 241.7L606.8 245.0L590.5 247.4L573.8 248.9L556.9 249.6L540.0 249.5L523.2 249.1L506.4 248.4L489.4 247.6L471.9 246.7L454.0 245.4L435.7 243.6L417.5 240.8L399.9 236.9L383.8 231.6L370.1 224.9L359.4 217.0L352.2 208.2L348.3 198.8L347.5 189.4L348.8 180.1L351.5 171.3L354.5 163.0L357.2 155.0L359.0 147.2L360.1 139.4L360.7 131.4L361.6 123.2L363.5 114.6L367.2 106.1L373.2 97.7L381.6 89.8L392.5 82.7L405.5 76.4L420.0 71.0L435.7 66.4L452.1 62.6L469.0 59.3L486.2 56.5L503.8 54.3L521.7 52.7L540.0 51.9L558.3 52.3L576.4 53.8L593.7 56.8L609.8 61.0L624.3 66.3L637.2 72.4L648.6 78.9L658.9 85.5L668.8 91.8L678.8 97.9L689.6 103.7L701.2 109.4L713.6 115.3L726.2 121.8L738.1 129.0L748.4 137.0L756.0 145.7L760.2 155.0Z">
+        </path>
+        <path d="M779.6 155.0L779.5 165.3L775.4 175.4L767.7 184.9L757.2 193.8L744.8 201.8L731.3 209.2L717.4 215.9L703.5 222.3L689.7 228.4L675.7 234.3L661.2 239.9L646.1 245.1L630.1 249.7L613.1 253.5L595.4 256.3L577.1 258.2L558.6 259.1L540.0 259.2L521.5 258.8L502.9 258.1L484.2 257.1L465.1 255.8L445.7 254.2L426.0 251.8L406.5 248.5L387.9 243.9L370.9 237.9L356.3 230.6L344.9 222.0L337.0 212.5L332.6 202.4L331.3 192.2L332.2 182.3L334.4 172.8L337.1 163.7L339.4 155.0L341.0 146.5L341.9 137.9L342.5 129.1L343.6 119.9L345.8 110.6L350.1 101.2L356.9 92.1L366.3 83.5L378.4 75.8L392.7 68.9L408.8 63.1L426.0 58.2L444.0 54.1L462.6 50.7L481.4 47.8L500.7 45.6L520.2 44.1L540.0 43.4L559.8 43.8L579.4 45.5L598.1 48.6L615.7 53.0L631.7 58.5L646.1 64.9L659.0 71.7L670.8 78.6L682.1 85.3L693.5 91.8L705.5 98.2L718.3 104.5L731.6 111.2L744.9 118.4L757.4 126.4L768.0 135.3L775.6 144.9L779.6 155.0Z">
+        </path>
+        <path d="M798.9 155.0L798.4 166.1L793.7 176.9L785.3 187.2L774.0 196.8L760.8 205.5L746.4 213.4L731.6 220.8L716.7 227.7L701.9 234.4L686.8 240.8L671.4 247.0L655.1 252.7L637.8 257.8L619.5 262.1L600.3 265.3L580.4 267.5L560.3 268.6L540.0 268.9L519.7 268.6L499.5 267.8L479.0 266.6L458.4 265.0L437.4 262.9L416.4 260.0L395.6 256.1L375.9 250.9L358.0 244.3L342.6 236.2L330.5 226.9L322.0 216.7L317.0 206.0L315.1 195.1L315.5 184.5L317.3 174.3L319.5 164.5L321.5 155.0L322.8 145.7L323.6 136.3L324.2 126.6L325.4 116.7L328.1 106.5L332.9 96.4L340.5 86.5L351.0 77.2L364.3 68.8L380.0 61.5L397.5 55.2L416.4 50.0L436.0 45.7L456.2 42.1L476.7 39.2L497.6 37.0L518.7 35.4L540.0 34.9L561.3 35.4L582.4 37.2L602.6 40.4L621.7 45.0L639.2 50.7L655.1 57.3L669.5 64.3L682.8 71.6L695.5 78.7L708.3 85.7L721.6 92.7L735.4 99.7L749.7 107.1L763.7 115.1L776.7 123.9L787.5 133.6L795.1 144.1L798.9 155.0Z">
+        </path>
+        <path d="M818.1 155.0L817.1 166.9L811.9 178.5L802.8 189.5L790.7 199.7L776.6 209.1L761.4 217.7L745.7 225.6L729.9 233.1L714.1 240.4L698.1 247.4L681.5 254.1L664.1 260.4L645.6 266.0L625.9 270.7L605.2 274.4L583.8 276.9L562.0 278.3L540.0 278.7L518.0 278.3L496.0 277.4L473.9 276.0L451.6 274.1L429.2 271.5L406.8 268.1L384.9 263.6L364.0 257.8L345.2 250.5L329.0 241.8L316.2 231.9L307.0 221.0L301.4 209.6L298.9 198.0L298.8 186.7L300.1 175.7L301.9 165.2L303.5 155.0L304.5 144.9L305.1 134.7L305.7 124.2L307.2 113.4L310.3 102.5L315.7 91.5L324.2 80.9L335.7 70.9L350.2 61.9L367.3 54.1L386.4 47.4L406.8 41.9L428.1 37.3L449.9 33.6L472.0 30.6L494.5 28.4L517.1 26.9L540.0 26.4L562.8 27.0L585.3 28.9L607.1 32.3L627.6 37.0L646.7 42.8L664.1 49.6L680.0 57.0L694.8 64.5L709.0 72.1L723.2 79.6L737.7 87.1L752.6 94.8L767.8 102.9L782.5 111.7L795.9 121.4L806.9 131.9L814.5 143.2L818.1 155.0Z">
+        </path>
+        <path d="M837.1 155.0L835.7 167.7L829.9 180.1L820.2 191.8L807.3 202.7L792.4 212.7L776.4 221.9L759.8 230.5L743.1 238.6L726.4 246.4L709.4 254.0L691.7 261.3L673.2 268.1L653.4 274.2L632.4 279.4L610.2 283.5L587.2 286.3L563.7 287.9L540.0 288.5L516.3 288.1L492.5 287.0L468.8 285.4L444.9 283.1L421.0 280.1L397.3 276.2L374.1 271.1L352.3 264.7L332.4 256.8L315.4 247.4L301.9 236.8L292.0 225.2L285.8 213.1L282.8 200.9L282.1 188.9L282.8 177.2L284.1 166.0L285.3 155.0L286.0 144.1L286.5 133.1L287.2 121.8L288.8 110.2L292.3 98.4L298.5 86.6L307.8 75.3L320.4 64.6L336.2 55.1L354.7 46.7L375.2 39.6L397.3 33.8L420.2 29.0L443.6 25.2L467.4 22.1L491.4 19.8L515.6 18.4L540.0 17.9L564.3 18.6L588.3 20.6L611.6 24.0L633.6 28.9L654.2 34.9L673.2 41.9L690.6 49.5L707.0 57.4L722.6 65.5L738.1 73.5L753.9 81.6L769.9 89.9L785.9 98.8L801.3 108.4L815.1 118.9L826.2 130.3L833.8 142.4L837.1 155.0Z">
+        </path>
+        <path d="M856.0 155.0L854.2 168.5L847.8 181.6L837.4 194.1L823.9 205.7L808.2 216.3L791.3 226.1L773.9 235.3L756.3 244.0L738.7 252.4L720.7 260.6L702.0 268.5L682.3 275.9L661.3 282.5L638.9 288.2L615.2 292.6L590.6 295.8L565.4 297.6L540.0 298.2L514.5 297.9L489.1 296.7L463.6 294.7L438.2 292.1L412.9 288.7L387.8 284.2L363.5 278.6L340.6 271.5L319.8 263.0L302.0 252.9L287.6 241.6L277.1 229.4L270.2 216.7L266.5 203.8L265.2 191.1L265.4 178.7L266.2 166.7L267.0 155.0L267.5 143.3L267.8 131.5L268.5 119.3L270.4 106.9L274.4 94.3L281.2 81.7L291.4 69.6L305.1 58.4L322.2 48.2L342.1 39.4L364.2 31.9L387.8 25.8L412.4 20.8L437.4 16.8L462.8 13.7L488.3 11.3L514.1 9.9L540.0 9.4L565.8 10.2L591.3 12.3L616.1 15.8L639.7 20.7L661.8 26.9L682.3 34.1L701.3 42.0L719.2 50.3L736.3 58.7L753.2 67.3L770.1 76.0L787.2 85.0L804.0 94.6L820.0 105.0L834.2 116.4L845.5 128.6L853.0 141.6L856.0 155.0Z">
+        </path>
+        <path d="M874.8 155.0L872.5 169.3L865.6 183.2L854.5 196.3L840.3 208.6L823.9 219.9L806.2 230.4L788.0 240.1L769.6 249.5L751.1 258.5L732.1 267.3L712.4 275.7L691.5 283.7L669.2 290.9L645.4 297.0L620.2 301.8L594.0 305.3L567.2 307.3L540.0 308.0L512.8 307.6L485.6 306.3L458.5 304.1L431.6 301.1L404.8 297.2L378.4 292.2L352.9 286.0L329.0 278.3L307.3 269.1L288.6 258.4L273.5 246.5L262.2 233.6L254.6 220.3L250.3 206.7L248.3 193.3L247.9 180.3L248.2 167.5L248.6 155.0L248.7 142.5L248.9 129.8L249.7 116.9L251.9 103.6L256.3 90.1L263.9 76.8L275.0 64.0L289.9 52.1L308.3 41.4L329.6 32.1L353.2 24.2L378.4 17.8L404.6 12.6L431.2 8.5L458.2 5.3L485.3 2.9L512.6 1.4L540.0 1.0L567.3 1.8L594.3 3.9L620.6 7.5L645.7 12.5L669.4 18.9L691.5 26.3L712.1 34.5L731.5 43.1L750.1 52.0L768.3 61.1L786.4 70.4L804.5 80.1L822.1 90.5L838.7 101.7L853.2 113.9L864.6 126.9L872.0 140.8L874.8 155.0Z">
+        </path>
+        <path d="M893.4 155.0L890.7 170.0L883.3 184.7L871.6 198.6L856.7 211.5L839.5 223.5L821.1 234.6L802.1 245.0L782.9 254.9L763.5 264.6L743.6 274.0L722.9 283.0L700.8 291.6L677.2 299.3L652.0 305.9L625.3 311.1L597.5 314.8L568.9 317.1L540.0 317.8L511.0 317.4L482.2 315.8L453.5 313.4L425.0 310.0L396.8 305.6L369.1 300.1L342.5 293.3L317.5 285.0L294.8 275.2L275.3 263.9L259.3 251.4L247.3 237.9L239.0 223.8L233.9 209.6L231.3 195.6L230.3 181.8L230.1 168.3L230.0 155.0L229.9 141.7L229.9 128.2L230.8 114.4L233.3 100.3L238.3 86.0L246.6 71.9L258.7 58.4L274.7 45.9L294.4 34.6L317.2 24.8L342.3 16.6L369.1 9.9L396.9 4.5L425.1 0.2L453.6 -3.1L482.3 -5.5L511.1 -7.0L540.0 -7.4L568.8 -6.7L597.4 -4.5L625.2 -0.8L651.9 4.3L677.1 10.8L700.8 18.4L723.0 26.9L743.9 35.9L763.9 45.2L783.4 54.8L802.8 64.8L821.8 75.2L840.2 86.4L857.3 98.4L872.1 111.4L883.7 125.3L891.0 139.9L893.4 155.0Z">
+        </path>
+        <path d="M911.9 155.0L908.8 170.8L900.8 186.2L888.5 200.8L872.9 214.4L855.1 227.0L836.0 238.8L816.3 249.9L796.3 260.4L776.0 270.7L755.2 280.7L733.4 290.4L710.2 299.5L685.3 307.8L658.6 314.8L630.4 320.4L600.9 324.4L570.7 326.8L540.0 327.6L509.3 327.1L478.7 325.4L448.4 322.6L418.4 318.8L388.8 314.0L359.9 308.0L332.1 300.6L306.0 291.7L282.4 281.3L262.0 269.4L245.2 256.2L232.4 242.1L223.3 227.4L217.5 212.6L214.2 197.8L212.6 183.3L211.8 169.1L211.3 155.0L210.9 140.9L210.8 126.5L211.8 111.9L214.6 96.9L220.2 81.9L229.3 67.0L242.4 52.8L259.6 39.6L280.6 27.8L304.8 17.6L331.5 9.0L359.9 2.0L389.2 -3.6L419.0 -8.0L449.1 -11.4L479.3 -13.9L509.6 -15.4L540.0 -15.9L570.4 -15.1L600.4 -12.9L629.7 -9.2L658.0 -4.0L684.9 2.7L710.2 10.5L733.9 19.2L756.3 28.6L777.8 38.4L798.7 48.6L819.1 59.2L839.1 70.3L858.3 82.2L875.9 95.1L891.0 108.9L902.6 123.7L909.7 139.1L911.9 155.0Z">
+        </path>
+        <path d="M930.2 155.0L926.7 171.6L918.2 187.7L905.4 203.0L889.2 217.3L870.7 230.6L850.9 243.0L830.5 254.7L809.7 266.0L788.6 276.9L766.8 287.6L744.0 297.8L719.6 307.5L693.4 316.3L665.3 323.8L635.5 329.8L604.4 334.0L572.4 336.6L540.0 337.4L507.6 336.8L475.3 334.9L443.4 331.8L411.9 327.6L380.9 322.3L350.7 315.8L321.7 307.8L294.6 298.4L270.1 287.4L248.7 274.8L231.1 261.0L217.5 246.3L207.6 231.0L201.0 215.5L197.1 200.1L194.8 184.8L193.4 169.9L192.4 155.0L191.8 140.1L191.6 124.9L192.7 109.4L195.9 93.6L202.0 77.7L212.0 62.1L226.1 47.2L244.5 33.4L266.9 21.1L292.6 10.4L320.8 1.5L350.7 -5.8L381.6 -11.6L413.0 -16.1L444.6 -19.7L476.3 -22.2L508.1 -23.8L540.0 -24.3L571.9 -23.6L603.4 -21.4L634.3 -17.7L664.2 -12.3L692.7 -5.6L719.6 2.5L744.9 11.5L768.9 21.3L791.8 31.6L813.9 42.3L835.5 53.6L856.4 65.4L876.3 78.1L894.4 91.8L909.7 106.4L921.3 122.0L928.4 138.3L930.2 155.0Z">
+        </path>
+        <path d="M948.5 155.0L944.6 172.4L935.6 189.2L922.2 205.2L905.4 220.2L886.3 234.2L865.9 247.2L844.7 259.6L823.2 271.5L801.3 283.1L778.6 294.4L754.7 305.3L729.1 315.6L701.6 324.9L672.0 332.8L640.6 339.2L607.9 343.7L574.1 346.3L540.0 347.2L505.8 346.5L471.9 344.3L438.4 340.9L405.4 336.3L373.0 330.6L341.6 323.5L311.5 315.0L283.3 305.0L257.8 293.4L235.5 280.3L217.0 265.9L202.5 250.5L191.8 234.6L184.5 218.4L179.7 202.3L176.8 186.4L174.8 170.7L173.5 155.0L172.5 139.2L172.3 123.2L173.6 106.9L177.1 90.2L183.9 73.6L194.7 57.2L209.9 41.7L229.5 27.3L253.3 14.4L280.4 3.3L310.1 -6.0L341.6 -13.5L374.0 -19.5L406.9 -24.3L440.1 -27.9L473.3 -30.5L506.6 -32.2L540.0 -32.8L573.4 -32.1L606.5 -29.9L639.0 -26.1L670.5 -20.8L700.6 -13.8L729.1 -5.6L756.0 3.7L781.5 13.9L805.8 24.7L829.2 36.0L851.9 47.9L873.7 60.5L894.2 74.0L912.7 88.5L928.3 104.0L940.0 120.4L946.9 137.5L948.5 155.0Z">
+        </path>
+        <path d="M966.5 155.0L962.3 173.1L952.8 190.7L938.9 207.4L921.6 223.1L901.9 237.7L880.9 251.5L859.1 264.5L836.8 277.1L814.0 289.4L790.4 301.3L765.4 312.9L738.6 323.7L709.8 333.5L678.7 341.9L645.8 348.6L611.3 353.3L575.9 356.1L540.0 357.0L504.1 356.1L468.5 353.7L433.4 350.0L399.0 345.0L365.2 338.8L332.5 331.2L301.3 322.2L272.1 311.6L245.5 299.4L222.3 285.7L202.9 270.7L187.5 254.8L176.0 238.2L167.8 221.4L162.3 204.6L158.7 188.0L156.1 171.5L154.3 155.0L153.2 138.4L152.9 121.5L154.4 104.3L158.4 86.9L165.8 69.4L177.5 52.4L193.7 36.1L214.6 21.1L239.7 7.8L268.3 -3.7L299.6 -13.4L332.5 -21.2L366.5 -27.4L401.0 -32.3L435.6 -36.1L470.3 -38.9L505.1 -40.6L540.0 -41.3L574.9 -40.6L609.6 -38.5L643.7 -34.7L676.8 -29.2L708.5 -22.2L738.6 -13.7L767.2 -4.1L794.1 6.5L819.8 17.8L844.5 29.7L868.2 42.3L890.9 55.7L912.1 69.9L931.0 85.2L946.8 101.6L958.5 118.8L965.3 136.8L966.5 155.0Z">
+        </path>
+        <path d="M984.5 155.0L979.9 173.9L970.0 192.2L955.6 209.6L937.7 226.0L917.5 241.3L895.9 255.7L873.4 269.5L850.5 282.7L826.9 295.7L802.3 308.3L776.3 320.4L748.3 331.9L718.0 342.2L685.5 351.0L650.9 358.0L614.8 363.0L577.6 365.8L540.0 366.7L502.4 365.7L465.2 363.1L428.5 359.0L392.6 353.6L357.5 346.9L323.6 338.8L291.2 329.2L260.9 318.1L233.3 305.4L209.1 291.1L188.8 275.6L172.5 259.0L160.1 241.9L151.0 224.4L144.7 206.9L140.4 189.5L137.3 172.3L135.1 155.0L133.7 137.6L133.5 119.9L135.1 101.8L139.6 83.5L147.7 65.3L160.3 47.5L177.7 30.6L199.8 15.0L226.3 1.2L256.3 -10.8L289.1 -20.7L323.6 -28.8L359.1 -35.3L395.0 -40.3L431.1 -44.3L467.3 -47.2L503.6 -49.0L540.0 -49.8L576.4 -49.2L612.7 -47.1L648.4 -43.3L683.1 -37.8L716.5 -30.6L748.3 -21.9L778.4 -11.9L806.8 -0.9L833.9 10.9L859.8 23.4L884.6 36.7L908.1 50.8L929.9 65.9L949.2 82.0L965.2 99.1L976.9 117.2L983.5 136.0L984.5 155.0Z">
+        </path>
+       </g>
+       <path d="M0 340L90 314 170 327 250 270 330 286 390 225 465 253 533 168 615 230 675 201 760 272V400H0Z" fill="#111" stroke="#aaa" stroke-width="1.1">
+       </path>
+       <g fill="#151515" stroke="#8a8a8a" stroke-width="1.15">
+        <path d="M276.0 350.0v-17m0 0l-5.1 10.2h10.2zM276.0 338.1l-6.6 10.2h13.3z">
+        </path>
+        <path d="M291.2 361.8v-30m0 0l-9.0 18.0h18.0zM291.2 340.8l-11.7 18.0h23.4z">
+        </path>
+        <path d="M306.4 350.4v-43m0 0l-12.9 25.8h25.8zM306.4 320.3l-16.8 25.8h33.5z">
+        </path>
+        <path d="M321.6 330.1v-27m0 0l-8.1 16.2h16.2zM321.6 311.2l-10.5 16.2h21.1z">
+        </path>
+        <path d="M336.8 327.5v-40m0 0l-12.0 24.0h24.0zM336.8 299.5l-15.6 24.0h31.2z">
+        </path>
+        <path d="M352.0 338.0v-24m0 0l-7.2 14.4h14.4zM352.0 321.2l-9.4 14.4h18.7z">
+        </path>
+        <path d="M367.2 334.3v-37m0 0l-11.1 22.2h22.2zM367.2 308.4l-14.4 22.2h28.9z">
+        </path>
+        <path d="M382.4 312.8v-21m0 0l-6.3 12.6h12.6zM382.4 298.1l-8.2 12.6h16.4z">
+        </path>
+        <path d="M397.6 300.6v-34m0 0l-10.2 20.4h20.4zM397.6 276.8l-13.3 20.4h26.5z">
+        </path>
+        <path d="M412.8 311.1v-18m0 0l-5.4 10.8h10.8zM412.8 298.5l-7.0 10.8h14.0z">
+        </path>
+        <path d="M428.0 322.9v-31m0 0l-9.3 18.6h18.6zM428.0 301.2l-12.1 18.6h24.2z">
+        </path>
+        <path d="M443.2 315.4v-44m0 0l-13.2 26.4h26.4zM443.2 284.6l-17.2 26.4h34.3z">
+        </path>
+        <path d="M458.4 303.1v-28m0 0l-8.4 16.8h16.8zM458.4 283.5l-10.9 16.8h21.8z">
+        </path>
+        <path d="M473.6 311.6v-41m0 0l-12.3 24.6h24.6zM473.6 282.9l-16.0 24.6h32.0z">
+        </path>
+        <path d="M488.8 334.3v-25m0 0l-7.5 15.0h15.0zM488.8 316.8l-9.8 15.0h19.5z">
+        </path>
+        <path d="M504.0 342.6v-38m0 0l-11.4 22.8h22.8zM504.0 316.0l-14.8 22.8h29.6z">
+        </path>
+        <path d="M519.2 332.8v-22m0 0l-6.6 13.2h13.2zM519.2 317.4l-8.6 13.2h17.2z">
+        </path>
+        <path d="M534.4 330.7v-35m0 0l-10.5 21.0h21.0zM534.4 306.2l-13.7 21.0h27.3z">
+        </path>
+        <path d="M549.6 348.2v-19m0 0l-5.7 11.4h11.4zM549.6 334.9l-7.4 11.4h14.8z">
+        </path>
+        <path d="M564.8 362.5v-32m0 0l-9.6 19.2h19.2zM564.8 340.1l-12.5 19.2h25.0z">
+        </path>
+        <path d="M580.0 353.4v-45m0 0l-13.5 27.0h27.0zM580.0 321.9l-17.6 27.0h35.1z">
+        </path>
+        <path d="M595.2 336.4v-29m0 0l-8.7 17.4h17.4zM595.2 316.1l-11.3 17.4h22.6z">
+        </path>
+        <path d="M610.4 337.0v-42m0 0l-12.6 25.2h25.2zM610.4 307.6l-16.4 25.2h32.8z">
+        </path>
+        <path d="M625.6 348.7v-26m0 0l-7.8 15.6h15.6zM625.6 330.5l-10.1 15.6h20.3z">
+        </path>
+        <path d="M640.8 344.1v-39m0 0l-11.7 23.4h23.4zM640.8 316.8l-15.2 23.4h30.4z">
+        </path>
+        <path d="M656.0 321.5v-23m0 0l-6.9 13.8h13.8zM656.0 305.4l-9.0 13.8h17.9z">
+        </path>
+        <path d="M671.2 308.5v-36m0 0l-10.8 21.6h21.6zM671.2 283.3l-14.0 21.6h28.1z">
+        </path>
+        <path d="M686.4 317.2v-20m0 0l-6.0 12.0h12.0zM686.4 303.2l-7.8 12.0h15.6z">
+        </path>
+        <path d="M701.6 325.1v-33m0 0l-9.9 19.8h19.8zM701.6 302.0l-12.9 19.8h25.7z">
+        </path>
+        <path d="M716.8 313.3v-17m0 0l-5.1 10.2h10.2zM716.8 301.4l-6.6 10.2h13.3z">
+        </path>
+        <path d="M732.0 298.4v-30m0 0l-9.0 18.0h18.0zM732.0 277.4l-11.7 18.0h23.4z">
+        </path>
+        <path d="M747.2 305.3v-43m0 0l-12.9 25.8h25.8zM747.2 275.2l-16.8 25.8h33.5z">
+        </path>
+        <path d="M762.4 325.8v-27m0 0l-8.1 16.2h16.2zM762.4 306.9l-10.5 16.2h21.1z">
+        </path>
+        <path d="M777.6 331.9v-40m0 0l-12.0 24.0h24.0zM777.6 303.9l-15.6 24.0h31.2z">
+        </path>
+        <path d="M792.8 321.7v-24m0 0l-7.2 14.4h14.4zM792.8 304.9l-9.4 14.4h18.7z">
+        </path>
+        <path d="M808.0 321.7v-37m0 0l-11.1 22.2h22.2zM808.0 295.8l-14.4 22.2h28.9z">
+        </path>
+       </g>
+       <rect fill="url(#grain)" height="400" opacity=".38" width="760">
+       </rect>
+       <path d="M690 29v35m-17-17h34M727 370h-35m35 0v-35" fill="none" stroke="#aaa">
+       </path>
+       <text fill="#aaa" font-family="monospace" font-size="9" x="678" y="82">
+        POA / RS
+       </text>
+      </svg>
+      <div>
+       <div class="hero-kicker">
+        TERROR NARRATIVO // 001
+       </div>
+       <h1>
+        MORRO
+        <br/>
+        DO OSSO
+       </h1>
+      </div>
+      <div class="hero-bottom">
+       <p>
+        PORTO ALEGRE, RS
+        <br/>
+        UMA OBRA DE FICÇÃO
+       </p>
+       <strong>
+        <time data-release-format="numeric" datetime="2026-12-31T00:00:00-03:00" id="release-date">
+         31.12.2026
+        </time>
+        *
+       </strong>
+      </div>
+     </div>
+     <div class="readme">
+      <section aria-labelledby="sobre-titulo" class="section" id="sobre">
+       <div class="section-label">
+        01 / SOBRE O JOGO
+       </div>
+       <h2 id="sobre-titulo">
+        Nem todo caminho leva de volta.
+       </h2>
+       <p class="intro">
+        Pedro conhece o Morro do Osso. O lugar, que deveria ser familiar, acaba se tornando o cenário de uma noite que ele jamais imaginou viver.
+       </p>
+       <p>
+        Uma experiência de terror narrativo ambientada na zona sul de Porto Alegre, em que suas escolhas determinam o rumo da história. Explore, observe e decida o que fazer quando a situação foge do controle.
+       </p>
+       <div class="quote">
+        O que você faria se não soubesse em quem confiar?
+       </div>
+      </section>
+      <section aria-labelledby="experiencia-titulo" class="section" id="experiencia">
+       <div class="section-label">
+        02 / EXPERIÊNCIA
+       </div>
+       <h2 id="experiencia-titulo">
+        Uma história. Diferentes caminhos.
+       </h2>
+       <div class="features">
+        <div class="feature">
+         <span class="index">
+          01
+         </span>
+         <b>
+          Decisões narrativas
+         </b>
+         <span>
+          Escolhas que alteram o desenvolvimento da história.
+         </span>
+        </div>
+        <div class="feature">
+         <span class="index">
+          02
+         </span>
+         <b>
+          Desfechos alternativos
+         </b>
+         <span>
+          Nem todas as decisões levam ao mesmo final.
+         </span>
+        </div>
+        <div class="feature">
+         <span class="index">
+          03
+         </span>
+         <b>
+          Ambientação brasileira
+         </b>
+         <span>
+          Uma ficção inspirada em lugares de Porto Alegre.
+         </span>
+        </div>
+        <div class="feature">
+         <span class="index">
+          04
+         </span>
+         <b>
+          Tensão e sobrevivência
+         </b>
+         <span>
+          Observe os detalhes antes de tomar sua próxima decisão.
+         </span>
+        </div>
+       </div>
+      </section>
+      <section aria-labelledby="lancamento-titulo" class="section" id="lancamento">
+       <div class="section-label">
+        03 / RELEASES
+       </div>
+       <h2 id="lancamento-titulo">
+        Lançamento
+       </h2>
+       <div class="release">
+        <div class="release-top">
+         <div>
+          <div class="tiny muted">
+           LANÇAMENTO PREVISTO
+          </div>
+          <h3>
+           Morro do Osso
+          </h3>
+         </div>
+         <span class="pill">
+          EM BREVE
+         </span>
+        </div>
+        <p id="release-description">
+         <span data-release-format="long">
+          31 de dezembro de 2026
+         </span>
+         · Data provisória para esta página. A versão pública ainda não está disponível.
+        </p>
+        <button aria-describedby="release-description" aria-label="Jogo ainda indisponível" class="btn disabled" disabled="" type="button">
+         <svg aria-hidden="true" class="icon" focusable="false" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4">
+          </path>
+         </svg>
+         Jogar — indisponível
+        </button>
+       </div>
+      </section>
+      <section aria-labelledby="avisos-titulo" class="section" id="avisos">
+       <div class="section-label">
+        04 / INFORMAÇÕES
+       </div>
+       <h2 id="avisos-titulo">
+        Antes de jogar
+       </h2>
+       <p>
+        Este jogo é uma obra de ficção. Os acontecimentos e personagens não representam fatos reais nem pessoas reais.
+       </p>
+       <p class="notice">
+        Aviso de conteúdo: violência, morte, ameaças e temas adultos. A classificação indicativa oficial não foi definida.
+       </p>
+      </section>
+     </div>
+    </article>
+    <aside aria-label="Informações do projeto" class="aside">
+     <section aria-labelledby="info-1" class="side">
+      <h2 id="info-1">
+       Sobre o projeto
+      </h2>
+      <p>
+       Morro do Osso. Jogo independente de terror narrativo.
+      </p>
+      <div class="tags">
+       <span>
+        terror
+       </span>
+       <span>
+        ficção interativa
+       </span>
+       <span>
+        brasil
+       </span>
+       <span>
+        pt-br
+       </span>
+      </div>
+     </section>
+     <section aria-labelledby="info-2" class="side">
+      <h2 id="info-2">
+       Data de lançamento
+      </h2>
+      <div class="date" data-release-format="short">
+       31 DEZ
+      </div>
+      <div class="date-sub">
+       <span data-release-format="year">
+        2026
+       </span>
+       · PROVISÓRIA
+      </div>
+      <div aria-label="Tempo restante até a data provisória" aria-live="off" class="count" hidden="" role="group">
+       <div aria-label="dias" role="group">
+        <strong id="days">
+         --
+        </strong>
+        <small>
+         DIAS
+        </small>
+       </div>
+       <div aria-label="horas" role="group">
+        <strong id="hours">
+         --
+        </strong>
+        <small>
+         HORAS
+        </small>
+       </div>
+       <div aria-label="minutos" role="group">
+        <strong id="minutes">
+         --
+        </strong>
+        <small>
+         MIN
+        </small>
+       </div>
+      </div>
+      <noscript>
+       <p class="note">
+        A contagem regressiva requer JavaScript. A data permanece provisória.
+       </p>
+      </noscript>
+      <p aria-live="polite" class="note" id="countnote" role="status">
+       * Data fictícia, sujeita a alterações.
+      </p>
+     </section>
+     <section aria-labelledby="info-3" class="side">
+      <h2 id="info-3">
+       Ficha técnica
+      </h2>
+      <dl class="meta">
+       <div>
+        <dt>
+         Gênero
+        </dt>
+        <dd>
+         Terror narrativo
+        </dd>
+       </div>
+       <div>
+        <dt>
+         Idioma
+        </dt>
+        <dd>
+         Português (BR)
+        </dd>
+       </div>
+       <div>
+        <dt>
+         Ambientação
+        </dt>
+        <dd>
+         Porto Alegre, RS
+        </dd>
+       </div>
+       <div>
+        <dt>
+         Modo
+        </dt>
+        <dd>
+         Um jogador
+        </dd>
+       </div>
+      </dl>
+     </section>
+     <section aria-labelledby="info-4" class="side">
+      <h2 id="info-4">
+       Estado do projeto
+      </h2>
+      <div class="status">
+       <span aria-hidden="true" class="dot">
+       </span>
+       Em desenvolvimento
+      </div>
+      <p class="note">
+       Página de lançamento · protótipo v0.02
+      </p>
+     </section>
+    </aside>
+   </div>
+   <footer class="footer">
+    <span>
+     MORRO DO OSSO / PROJETO INDEPENDENTE
+     <br/>
+     Obra de ficção · 2026
+    </span>
+    <a href="#top">
+     Voltar ao topo ↑
+    </a>
+   </footer>
+  </main>
+  <script>
+   'use strict';
+
+// A data no <time id="release-date"> é a única fonte de verdade em execução.
+// Os textos estáticos servem como fallback quando JavaScript está desativado.
+(() => {
+  const MINUTE_MS = 60_000;
+  const MINUTES_PER_HOUR = 60;
+  const MINUTES_PER_DAY = 1_440;
+  const RELEASE_TIME_ZONE = 'America/Sao_Paulo';
+
+  function formatReleaseDate(date, format) {
+    const options = {
+      numeric: { day: '2-digit', month: '2-digit', year: 'numeric' },
+      short: { day: '2-digit', month: 'short' },
+      long: { day: 'numeric', month: 'long', year: 'numeric' },
+      year: { year: 'numeric' }
+    };
+    if (!options[format]) return null;
+    const formatter = new Intl.DateTimeFormat('pt-BR', {
+      ...options[format], timeZone: RELEASE_TIME_ZONE
+    });
+    if (format === 'numeric') return formatter.format(date).replace(/\//g, '.');
+    if (format === 'short') {
+      const parts = formatter.formatToParts(date);
+      const day = parts.find(part => part.type === 'day').value;
+      const month = parts.find(part => part.type === 'month').value;
+      return `${day} ${month.replace('.', '').toUpperCase()}`;
+    }
+    return formatter.format(date);
+  }
+
+  // Nunca libera o jogo automaticamente: a data é fictícia.
+  function initRelease() {
+    const source = document.getElementById('release-date');
+    const countdown = document.querySelector('.count');
+    const note = document.getElementById('countnote');
+    const fields = ['days', 'hours', 'minutes'].map(id => document.getElementById(id));
+    if (!source || !countdown || !note || fields.some(field => !field)) return;
+
+    const date = new Date(source.dateTime);
+    const deadline = date.getTime();
+    if (!Number.isFinite(deadline)) {
+      note.textContent = 'Data de lançamento a confirmar.';
+      return;
+    }
+
+    document.querySelectorAll('[data-release-format]').forEach(element => {
+      const formatted = formatReleaseDate(date, element.dataset.releaseFormat);
+      if (formatted !== null) element.textContent = formatted;
+    });
+
+    let timer = null;
+    const stop = () => {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = null;
+    };
+
+    function render() {
+      stop();
+      const remaining = Math.max(0, deadline - Date.now());
+      // Arredonda para cima para evitar 00:00:00 antes do prazo.
+      const minutes = Math.ceil(remaining / MINUTE_MS);
+      const values = [
+        Math.floor(minutes / MINUTES_PER_DAY),
+        Math.floor((minutes % MINUTES_PER_DAY) / MINUTES_PER_HOUR),
+        minutes % MINUTES_PER_HOUR
+      ];
+      fields.forEach((field, index) => {
+        field.textContent = String(values[index]).padStart(2, '0');
+      });
+      countdown.hidden = false;
+      if (remaining === 0) {
+        note.textContent = 'Data provisória atingida. Aguarde a confirmação oficial.';
+        return;
+      }
+      if (!document.hidden) {
+        const untilNextMinute = remaining % MINUTE_MS || MINUTE_MS;
+        timer = window.setTimeout(render, untilNextMinute + 20);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else render();
+    });
+    window.addEventListener('pagehide', stop);
+    window.addEventListener('pageshow', render);
+    render();
+  }
+
+  // A navegação é feita com âncoras nativas, inclusive sem JavaScript.
+  // O indicador acompanha o fragmento da URL e o histórico do navegador.
+  function initNavigation() {
+    const links = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+    if (!links.length) return;
+    function update() {
+      const active = links.find(link => link.hash === window.location.hash) || links[0];
+      links.forEach(link => {
+        if (link === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('hashchange', update);
+    update();
+  }
+
+  initNavigation();
+  initRelease();
+})();
+  </script>
+ </body>
+</html>
