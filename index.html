@@ -633,7 +633,11 @@ main:focus {
     margin-top: 12px;
   }
 }
-  </style>
+  
+.anomaly-slot{position:relative;min-height:24px;margin-top:12px;font:11px/1.5 var(--mono);color:var(--muted)}
+.anomaly-file{position:absolute;inset:0 auto auto 0;color:inherit;text-decoration:underline}
+.anomaly-log{font:11px/1.6 var(--mono);color:var(--muted);margin-top:10px}
+</style>
   <meta content="Morro do Osso" property="og:title"/>
   <meta content="Uma experiência independente de terror narrativo ambientada em Porto Alegre." property="og:description"/>
   <meta content="website" property="og:type"/>
@@ -1025,7 +1029,8 @@ main:focus {
        Versão pública ainda não disponível.
       </p>
      </section>
-    </aside>
+    <section class="side" aria-labelledby="access-log"><h2 id="access-log">Registro de acesso</h2><div class="anomaly-log">23:47 / sessão anterior<br>Encerramento não registrado.</div><div class="anomaly-slot"><a class="anomaly-file" id="anomaly-file" href="./404.html" hidden>registro_2347.log</a></div></section>
+</aside>
    </div>
    <footer class="footer">
     <span>
@@ -1153,5 +1158,38 @@ main:focus {
   initRelease();
 })();
   </script>
- </body>
+ <!-- 23:47 | Se você voltou, não siga pelo mesmo caminho. -->
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const label = document.querySelector('.panel-header .tiny');
+  const file = document.getElementById('anomaly-file');
+  if (!label || !file) return;
+  const original = label.textContent;
+  let timer, restore;
+  function reset() {
+    clearTimeout(timer); clearTimeout(restore);
+    label.textContent = original; file.hidden = true;
+  }
+  function schedule() {
+    reset();
+    if (document.hidden) return;
+    timer = setTimeout(() => {
+      if (document.hidden) return;
+      if (Math.random() < .5) {
+        label.textContent = 'VISÃO GERAL // 23:47 // ER_R0';
+        restore = setTimeout(() => { label.textContent = original; }, 1800);
+      } else {
+        file.hidden = false;
+        restore = setTimeout(() => { file.hidden = true; }, 6500);
+      }
+    }, 25000 + Math.random() * 95000);
+  }
+  document.addEventListener('visibilitychange', schedule);
+  window.addEventListener('pagehide', reset);
+  window.addEventListener('pageshow', schedule);
+  schedule();
+})();
+</script>
+</body>
 </html>
